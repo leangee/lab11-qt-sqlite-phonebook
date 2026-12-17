@@ -1,0 +1,27 @@
+# Qt Creator / qmake
+*.pro.user
+*.pro.user.*
+.qmake.stash
+Makefile
+*.o
+*.obj
+*.moc
+moc_*.cpp
+qrc_*.cpp
+
+# Build output
+build/
+debug/
+release/
+Debug/
+Release/
+
+# Runtime database and logs
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.log
+
+.DS_Store
+Thumbs.db
