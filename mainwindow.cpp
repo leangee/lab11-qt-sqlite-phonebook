@@ -6,6 +6,7 @@
 #include <QDialogButtonBox>
 #include <QFormLayout>
 #include <QGridLayout>
+#include <QHBoxLayout>
 #include <QHeaderView>
 #include <QLabel>
 #include <QLineEdit>
@@ -16,9 +17,11 @@
 #include <QSqlError>
 #include <QSqlQuery>
 #include <QSqlTableModel>
+#include <QStringList>
 #include <QTableView>
 #include <QVBoxLayout>
 #include <algorithm>
+#include <functional>
 
 MainWindow::MainWindow(QWidget *parent)
     : QWidget(parent)
@@ -217,6 +220,11 @@ void MainWindow::addContact()
     connect(box, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
     if (dialog.exec() != QDialog::Accepted)
         return;
+
+    if (m_model->isDirty() && !m_model->submitAll()) {
+        showError(QStringLiteral("Сначала не удалось сохранить изменения в таблице: %1").arg(m_model->lastError().text()));
+        return;
+    }
 
     const QString contactName = name->text().trimmed();
     const QString contactPhone = phone->text().trimmed();
